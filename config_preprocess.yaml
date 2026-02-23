@@ -1,0 +1,25 @@
+input_files:
+  - data/Enamine_Acylated_Amino_Glutarimide_scaffold-based_Library_plated_1600cmpds_20260215.csv
+
+paths:
+  # Combined standardized output (required)
+  combined_out: data/combined_smiles.csv
+  embeddings:
+    csv: data/embs.csv
+    meta: data/embs.metadata.csv
+
+transformer:
+  model_name: seyonec/ChemBERTa-zinc-base-v1
+  pooling: cls
+  max_length: 256
+  batch_size: 32
+  device: auto
+
+processing:
+  # Number of standardized / embedded molecules to handle per run.
+  # Set to 100000 to process 100k at a time. If null or 0, processing will run over the whole dataset.
+  chunk_size: 100000
+  # Optional explicit start/end indices (0-based, inclusive start, exclusive end).
+  # If provided, `chunk_size` is ignored for determining the end (end_index takes precedence).
+  start_index: 0
+  end_index: null

@@ -1,0 +1,1 @@
+mol_id,Catalog ID_x,MW_x,MW (desalted)_x,ClogP_x,logS_x,HBD_x,HBA_x,TPSA_x,RotBonds_x,AnalogsFromREAL_x,smiles_x,ensemble_pred,votes_binding,n_members,Catalog ID_y,MW_y,MW (desalted)_y,ClogP_y,logS_y,HBD_y,HBA_y,TPSA_y,RotBonds_y,AnalogsFromREAL_y,smiles_y,ensemble_pred,votes_binding,n_members

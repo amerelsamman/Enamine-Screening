@@ -1,0 +1,15 @@
+numpy>=1.23
+pandas>=1.5
+PyYAML>=6.0
+joblib>=1.2
+matplotlib>=3.5
+seaborn>=0.12
+scikit-learn>=1.1
+scipy>=1.8
+transformers>=4.30
+torch>=1.13
+
+# Notes:
+# - RDKit is NOT included here because it is typically installed via conda (see INSTALL.md).
+# - PyTorch wheels vary by CUDA; if you need a specific build, install PyTorch following
+#   https://pytorch.org/ before or instead of installing from this file.

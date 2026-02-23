@@ -1,0 +1,45 @@
+enamine_screen:
+  # Path to an ensemble file created by the pretrainer/finetune pipeline.
+  # Can be a one-member ensemble created from a single saved state_dict.
+  ensemble: models/selectivity/v2/best_model_ensemble.pth
+
+  # Optional scaler to apply to embeddings before inference. If not provided
+  # the script will look for `scaler.pkl` next to the ensemble file.
+  scaler: models/selectivity/v2/scaler.pkl
+
+  embeddings:
+    # CSV of embeddings (numeric columns prefixed with `trans_` recommended)
+     csv: data/part1/embs.0-100000.csv
+     csv: outputs/part1/binding_v3/projections.csv
+
+    # Metadata CSV (must share `mol_id`/`Catalog ID` or be row-aligned)
+#    meta: full_screen/part2/embeddings_part2.metadata.200000-300000.csv
+#     meta: data/part1/embs.metadata.0-100000.csv
+     meta: outputs/part1/binding_v3/hits_embeddings.metadata.csv
+
+  # Output directory for predictions and hits
+  output_dir: outputs/part1/binding_v3/selectivity_v2
+  # Inference batch size (controls memory / throughput)
+  batch_size: 2048
+
+  # Device selection: 'auto' / 'cpu' / 'cuda'
+  device: auto
+
+  # Voting options
+  use_majority_vote: true
+  # If >0, require at least this many member votes (non-zero class) to
+  # consider a compound a binder; when 0, majority vote is used.
+  min_votes_for_binding: 0
+
+  # Misc
+  verbose: false
+  # Optional: extract projections from a specific binding-fold member
+  # THIS IS TEMPORARY workaround until I add the patch that allows me to project from ensembles
+  # mode: 'from_binding' will compute projections using the chosen fold member
+  # fold: member id to select the ensemble member saved by the finetune/loo pipeline
+  # output_name: filename to write projections CSV (proj_0..proj_N-1 + metadata)
+  # THIS IS TEMPORARY until I add the patch that allows me to project from ensembles
+  projections:
+    mode: from_binding
+    fold: L13
+    output_name: projections.csv

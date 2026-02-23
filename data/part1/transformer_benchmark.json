@@ -1,0 +1,12 @@
+{
+  "model_name": "seyonec/ChemBERTa-zinc-base-v1",
+  "pooling": "cls",
+  "max_length": 256,
+  "batch_size": 32,
+  "device": "cpu",
+  "num_molecules": 1600,
+  "embedding_dim": 768,
+  "elapsed_seconds": 35.98229169845581,
+  "molecules_per_second": 44.466317304316235,
+  "output_embeddings": "C:\\Users\\aelsamma\\Desktop\\Projects\\enamine_screening\\data\\embs.0-100000.csv"
+}
